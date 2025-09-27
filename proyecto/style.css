@@ -1,0 +1,62 @@
+body {
+    background: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+.login-form {
+    background: #fff;
+    padding: 30px 40px;
+    margin: 100px auto;
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.login-form h2 {
+    margin-bottom: 20px;
+}
+.login-form input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.login-form button {
+    width: 100%;
+    padding: 10px;
+    background: #0078d7;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+.error {
+    color: #d8000c;
+    margin-bottom: 10px;
+}
+<?php
+<!-- filepath: c:\Users\edrg4\OneDrive\Documents\proyecto\dashboard.php -->
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-form">
+        <h2>Bienvenido, <?php echo htmlspecialchars($_SESSION['user']); ?>!</h2>
+        <p>Has iniciado sesión correctamente.</p>
+        <form method="post" action="logout.php">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</body>
+</html>
